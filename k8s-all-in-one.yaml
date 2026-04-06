@@ -16,8 +16,15 @@ spec:
     spec:
       containers:
         - name: hello-devops
-          image: hello-devops:1.0
+          image: hello-devops:latest
           imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
           ports:
             - containerPort: 5000
 
